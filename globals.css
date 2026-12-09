@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
+  --color-slate-deep: var(--slate-deep);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  /* Brand palette: coral, sky, deep slate + white & cool gray neutrals */
+  --coral: #e8695f;
+  --sky: #5aa9d1;
+  --slate-deep: #1b2b38;
+
+  --background: #ffffff;
+  --foreground: var(--slate-deep);
+  --card: #ffffff;
+  --card-foreground: var(--slate-deep);
+  --popover: #ffffff;
+  --popover-foreground: var(--slate-deep);
+  --primary: var(--coral);
+  --primary-foreground: #ffffff;
+  --secondary: #f3f5f7;
+  --secondary-foreground: var(--slate-deep);
+  --muted: #f3f5f7;
+  --muted-foreground: #5b6a78;
+  --accent: #e9f3f9;
+  --accent-foreground: var(--slate-deep);
+  --destructive: #d23c3c;
+  --border: #e3e8ed;
+  --input: #dbe2e8;
+  --ring: var(--sky);
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+.hero-mesh {
+  background-color: var(--slate-deep);
+  background-image:
+    radial-gradient(60% 70% at 12% 18%, color-mix(in oklab, var(--coral) 85%, transparent) 0%, transparent 70%),
+    radial-gradient(45% 55% at 38% 8%, color-mix(in oklab, var(--coral) 55%, #c98a95) 0%, transparent 70%),
+    radial-gradient(55% 65% at 88% 22%, color-mix(in oklab, var(--sky) 90%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 60% at 70% 95%, color-mix(in oklab, var(--sky) 45%, var(--slate-deep)) 0%, transparent 70%),
+    radial-gradient(70% 60% at 10% 100%, var(--slate-deep) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mesh {
+    background-size: 140% 140%;
+    animation: mesh-drift 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 60%;
+  }
+}
